@@ -69,4 +69,4 @@ The release is a universal release which are working on Windows and Linux system
 
 Info: When you start the service you can override the configuration with the following command line
 ## Linux
-/.matter-bridge -Dhttp.port="80" -Dmatterbridge.integrations.codinglove.command="sample" -Dmatterbridge.integrations.codinglove.response_type="ephemeral"
+`/.matter-bridge -Dhttp.port="80" -Dmatterbridge.integrations.codinglove.command="sample" -Dmatterbridge.integrations.codinglove.response_type="ephemeral"`
