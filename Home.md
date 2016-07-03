@@ -1,0 +1,72 @@
+# Welcome to the matterbridge wiki!
+
+## Description
+The goal of this project is to provide powerful, fast, enterprise integrations for [Slack](https://slack.com/) and [Mattermost](http://www.mattermost.org/) collaboration software, which is using a web server to handle the bridge.
+This project is on top of the latest Scala technologies to provide powerful REST endpoints to fit all integrations in the future. It would be nice when some contributors work with it to make more and cool integrations for the users possible.
+
+## Features
+With the [akka.http](http://doc.akka.io/docs/akka/2.4.7/scala/http/index.html) framework you can build fast and powerful web applications.
+When you deploy your application you can reach the REST endpoint at **http://your.domain/api/matterbridge**
+
+### CodingLove
+The coding love integration give you a random give from [thecodinglove](http://thecodinglove.com)
+On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
+`user_name=Steve`
+`command=/codinglove`
+`text=funny gif`
+
+The service is looking for a related gif and return when everything is OK with status code **200 OK**
+
+The response is a json response which look like this:
+`{`
+`"response_type": "in_channel",`
+    `"text": "After announcing that I quit\nhttp://tclhost.com/lX2hN8G.jpg\nSearched for hello world"`
+`}`
+
+### Slack and Mattermost setup
+Go to the slash command integrations
+commmand=codinglove
+url=http://your_server/api/matterbridge
+method=POST
+customized name/bot name=for example coding love
+checkbox:show integration in autocomplete list=true/false your decision
+Usage hint=Descripe here for what this integration stands for
+
+***
+
+## Integrations
+1. thecodinglove.com => With this integration you can get random gifs when you define a slash command. (See *Usage*)
+> More are coming soon!!!
+
+## Requirements
+1. You need at least the Java JDK 8
+2. A server which is powerful enough to handle the request from slack and mattermost (1x CPU 2GHz + 2GB Ram should be enough)
+
+## Usage
+1. Grab the latest release here
+The release is a universal release which are working on Windows and Linux systems.
+2. Extract the archive. In the /bin folder there are two files (**matter-bridge** and **matter-bridge.bat**)
+
+### Linux
+1. Make sure you are in the matterbridge path
+`cd matter-bridge-1.0/bin`
+2. Start matterbridge service
+`./matter-bridge`
+3. Now, the server should be online and listen on all **POST** actions at **PORT:9000** => for example yourdomain.com**/api/matterbridge**
+
+### Windows
+1. Make sure you are in the matterbridge path
+`cd matter-bridge-1.0/bin`
+2. Start matterbridge.bat service
+`Double click on it or run it via console -> **matter-bridge.bat`
+3. Now, the server should be online and listen on all **POST** actions at **PORT:9000** => for example yourdomain.com**/api/matterbridge**
+
+## Configuration
+* http.host = "0.0.0.0" => the server ip you want to run the service (default: **localhost**)
+* http.port = 9000 => the port for this service (default: **9000**)
+* matterbridge.integrations.codinglove.command="codinglove" => the trigger command (default: **codinglove**)
+* matterbridge.integrations.codinglove.response_type="in_channel" => the response type (default: **in_channel**) Change it to **ephemeral** to see the result only for the person which is triggering the hook
+
+Info: When you start the service you can override the configuration with the following command line
+## Linux
+/.matter-bridge -Dhttp.port="80" -Dmatterbridge.integrations.codinglove.command="sample" -Dmatterbridge.integrations.codinglove.response_type="ephemeral"
