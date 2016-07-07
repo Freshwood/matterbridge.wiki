@@ -9,7 +9,7 @@ With the [akka.http](http://doc.akka.io/docs/akka/2.4.7/scala/http/index.html) f
 When you deploy your application you can reach the REST endpoint at **http://your.domain/api/matterbridge**
 
 ### CodingLove
-The coding love integration give you a random give from [thecodinglove](http://thecodinglove.com)
+The coding love integration give you a random gif from [thecodinglove](http://thecodinglove.com)
 On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
 `user_name=Steve`
 `command=/codinglove`
@@ -21,6 +21,36 @@ The response is a json response which look like this:
 `{`
 `"response_type": "in_channel",`
     `"text": "After announcing that I quit\nhttp://tclhost.com/lX2hN8G.jpg\nSearched for hello world"`
+`}`
+
+### 9Gag (prerelease)
+The 9Gag integration give you a specific gif from [9gag](http://9gag.com)
+On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
+`user_name=Steve`
+`command=/ninegag`
+`text=funny gif`
+
+The service is looking for a related gif and return when everything is OK with status code **200 OK**
+
+The response is a json response which look like this:
+`{`
+`"response_type": "in_channel",`
+    `"text": "After announcing that I quit\nhttp://tclhost.com/lX2hN8G.jpg\nSearched for hello world"`
+`}`
+
+### Matterbridge (prerelase)
+The matterbridge integration give you the current caching status of the 9gag gifs.
+On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
+`user_name=Steve`
+`command=/matterbridge`
+`text=some text -> will be ignored`
+
+The service is looking for the 9gag gif count and return when everything is OK with status code **200 OK**
+
+The response is a json response which look like this:
+`{`
+`"response_type": "in_channel",`
+    `"text": "9gag gif count + last gif url"`
 `}`
 
 ### Slack and Mattermost setup
