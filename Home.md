@@ -23,7 +23,7 @@ The response is a json response which look like this:
     `"text": "After announcing that I quit\nhttp://tclhost.com/lX2hN8G.jpg\nSearched for hello world"`
 `}`
 
-### 9Gag (prerelease)
+### 9Gag
 The 9Gag integration give you a specific gif from [9gag](http://9gag.com)
 On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
 `user_name=Steve`
@@ -38,7 +38,7 @@ The response is a json response which look like this:
     `"text": "After announcing that I quit\nhttp://tclhost.com/lX2hN8G.jpg\nSearched for hello world"`
 `}`
 
-### Matterbridge (prerelase)
+### Matterbridge
 The matterbridge integration give you the current caching status of the 9gag gifs.
 On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
 `user_name=Steve`
