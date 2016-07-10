@@ -66,7 +66,8 @@ Usage hint=Descripe here for what this integration stands for
 
 ## Integrations
 1. thecodinglove.com => With this integration you can get random gifs when you define a slash command. (See *Usage*)
-> More are coming soon!!!
+2. 9gag.com => 9gag gifs get cashed in the background. The user can retrieve a specific gif on the given search command.
+3. matterbridge => The matterbridge command gifs the user the actual cache count of 9gag gifs
 
 ## Requirements
 1. You need at least the Java JDK 8
@@ -96,6 +97,11 @@ The release is a universal release which are working on Windows and Linux system
 * http.port = 9000 => the port for this service (default: **9000**)
 * matterbridge.integrations.codinglove.command="codinglove" => the trigger command (default: **codinglove**)
 * matterbridge.integrations.codinglove.response_type="in_channel" => the response type (default: **in_channel**) Change it to **ephemeral** to see the result only for the person which is triggering the hook
+* matterbridge.integrations.ninegag.command="ninegag" => the trigger command (default: **ninegag**)
+* matterbridge.integrations.ninegag.response_type="in_channel" => the response type (default: **in_channel**) Change it to **ephemeral** to see the result only for the person which is triggering the hook
+* matterbridge.integrations.ninegag.max_gif_store=100000 => the maximum cache count for 9gag gifs (default: **100000**)
+* matterbridge.command="matterbridge" => the trigger command (default: **matterbridge**) to retrieve the cache status
+* matterbridge.response_type="ephemeral" => the response type (default: **ephemeral**)
 
 Info: When you start the service you can override the configuration with the following command line
 ## Linux
