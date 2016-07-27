@@ -38,6 +38,22 @@ The response is a json response which look like this:
     `"text": "After announcing that I quit\nhttp://tclhost.com/lX2hN8G.jpg\nSearched for hello world"`
 `}`
 
+### Newsriver
+The newsriver integration gives you the latest news around the world.
+On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
+`user_name=Steve`
+`command=/newsriver`
+`text=trump fool`
+
+The service is looking for related news and return when everything is OK with status code **200 OK**
+At this time there is a limit of maximum 5 news per request to prevent spamming.
+
+The response is a json response which look like this:
+`{`
+`"response_type": "in_channel",`
+    `"text": "$3-4 Decaf. What the Fuck... - I, Anonymous Blog\nhttp://www.portlandmercury.com/i-anonymous-blog/2016/07/27/18423603/3-4-decaf-what-the-fuck\nhttp://www.portlandmercury.com/images/mobile/touchicons/touch-icon-ipad-retina.png\nDiscover Date: 2016-07-27T18:55:45.267+0000\nWho the fuck is Masud Akbarzadeh?!\nhttp://www.radioeins.de/programm/sendungen/mofr1921/archiv/who-the-fuck-is-masud-akbarzadeh.html\nhttp://www.radioeins.de/content/dam/rbb/rad/bilder0/201607/masud_11.jpg.jpg/rendition=original.jpg\nDiscover Date: 2016-07-27T18:50:35.075+0000\nOfficer Who Killed Hostage Said, \"FUCK THAT! I Could Care Less Right Now If He Sits There and Dies.\"\nhttp://www.copblock.org/163654/officer-who-killed-hostage-said-fuck-that-i-could-care-less-right-now-if-he-sits-there-and-dies/\nhttp://www.copblock.org/wp-content/uploads/2016/07/SWAT-Wrong-Address-Pittsburgh.jpg\nDiscover Date: 2016-07-27T17:51:41.583+0000\nnull mad as fuck - Pastebin.com\nhttp://archive.is/s43Pc\nhttp://archive.li/s43Pc/bb03ace87a41dcd8eb66db03eaf538f0707e0700/scr.png\nDiscover Date: 2016-07-27T12:51:15.541+0000\nBarack Obama rappt »Fuck Donald Trump« von YG // Video\nhttp://juice.de/barack-obama-rappt-fuck-donald-trump-von-yg-video/\nhttp://juice.de/wp-content/uploads/Obama.jpg\nDiscover Date: 2016-07-27T11:36:14.471+0000\n"`
+`}`
+
 ### Matterbridge
 The matterbridge integration give you the current caching status of the 9gag gifs.
 On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
