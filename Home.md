@@ -40,6 +40,7 @@ The response is a json response which look like this:
 
 ### Newsriver
 The newsriver integration gives you the latest news around the world. This integration only works with slack. At this time mattermost has no support for message attachments with slash commands. [Check this](https://docs.mattermost.com/developer/message-attachments.html)
+
 On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
 `user_name=Steve`
 `command=/newsriver`
