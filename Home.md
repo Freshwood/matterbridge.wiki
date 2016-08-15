@@ -39,21 +39,27 @@ The response is a json response which look like this:
 `}`
 
 ### Newsriver
-The newsriver integration gives you the latest news around the world. This integration only works with slack. At this time mattermost has no support for message attachments with slash commands. [Check this](https://docs.mattermost.com/developer/message-attachments.html)
+The newsriver integration gives you the latest news around the world. At this time mattermost has no support for message attachments with slash commands. [Check this](https://docs.mattermost.com/developer/message-attachments.html)
+For this integration you have to setup a incoming webhook, too.
 
 On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
 `user_name=Steve`
-`command=/newsriver`
+`command=/news`
 `text=trump fool`
 
 The service is looking for related news and return when everything is OK with status code **200 OK**
-At this time there is a limit of maximum 5 news per request to prevent spamming.
+At this time there is a limit of maximum 10 news per request to prevent spamming.
 
 The response is a json response which look like this:
 `{`
-`"response_type": "in_channel",`
-    `"text": "$3-4 Decaf. What the Fuck... - I, Anonymous Blog\nhttp://www.portlandmercury.com/i-anonymous-blog/2016/07/27/18423603/3-4-decaf-what-the-fuck\nhttp://www.portlandmercury.com/images/mobile/touchicons/touch-icon-ipad-retina.png\nDiscover Date: 2016-07-27T18:55:45.267+0000\nWho the fuck is Masud Akbarzadeh?!\nhttp://www.radioeins.de/programm/sendungen/mofr1921/archiv/who-the-fuck-is-masud-akbarzadeh.html\nhttp://www.radioeins.de/content/dam/rbb/rad/bilder0/201607/masud_11.jpg.jpg/rendition=original.jpg\nDiscover Date: 2016-07-27T18:50:35.075+0000\nOfficer Who Killed Hostage Said, \"FUCK THAT! I Could Care Less Right Now If He Sits There and Dies.\"\nhttp://www.copblock.org/163654/officer-who-killed-hostage-said-fuck-that-i-could-care-less-right-now-if-he-sits-there-and-dies/\nhttp://www.copblock.org/wp-content/uploads/2016/07/SWAT-Wrong-Address-Pittsburgh.jpg\nDiscover Date: 2016-07-27T17:51:41.583+0000\nnull mad as fuck - Pastebin.com\nhttp://archive.is/s43Pc\nhttp://archive.li/s43Pc/bb03ace87a41dcd8eb66db03eaf538f0707e0700/scr.png\nDiscover Date: 2016-07-27T12:51:15.541+0000\nBarack Obama rappt »Fuck Donald Trump« von YG // Video\nhttp://juice.de/barack-obama-rappt-fuck-donald-trump-von-yg-video/\nhttp://juice.de/wp-content/uploads/Obama.jpg\nDiscover Date: 2016-07-27T11:36:14.471+0000\n"`
+`"response_type": "ephemeral",`
+    `"text": "user _username_ searched for + number of messages found"`
 `}`
+
+The service is looking for the latest news about the given search command. When something was found the service response with message attachments on the incoming webhook address.
+#### Important
+You have to override the setting for the newsriver incoming webhook url:
+`/.matter-bridge -Dmatterbridge.integrations.newsriver.incoming_token="<your incoming webhook url>"
 
 ### Matterbridge
 The matterbridge integration give you the current caching status of the 9gag gifs.
@@ -109,7 +115,7 @@ The release is a universal release which are working on Windows and Linux system
 `Double click on it or run it via console -> **matter-bridge.bat`
 3. Now, the server should be online and listen on all **POST** actions at **PORT:9000** => for example yourdomain.com**/api/matterbridge**
 
-## Configuration
+## Configuration (Default values)
 * http.host = "0.0.0.0" => the server ip you want to run the service (default: **localhost**)
 * http.port = 9000 => the port for this service (default: **9000**)
 * matterbridge.integrations.codinglove.command="codinglove" => the trigger command (default: **codinglove**)
@@ -117,9 +123,16 @@ The release is a universal release which are working on Windows and Linux system
 * matterbridge.integrations.ninegag.command="ninegag" => the trigger command (default: **ninegag**)
 * matterbridge.integrations.ninegag.response_type="in_channel" => the response type (default: **in_channel**) Change it to **ephemeral** to see the result only for the person which is triggering the hook
 * matterbridge.integrations.ninegag.max_gif_store=100000 => the maximum cache count for 9gag gifs (default: **100000**)
+* matterbridge.integrations.newsriver.command="news" => the trigger command (default: **news**)
+* matterbridge.integrations.newsriver.response_type="ephemeral" => the response type (default: **ephemeral**)
+* matterbridge.integrations.newsriver.incoming_token=<incoming webhook url> => the incoming web hook url (default: **<your token here>**)
 * matterbridge.command="matterbridge" => the trigger command (default: **matterbridge**) to retrieve the cache status
 * matterbridge.response_type="ephemeral" => the response type (default: **ephemeral**)
 
 Info: When you start the service you can override the configuration with the following command line
 ## Linux
 `/.matter-bridge -Dhttp.port="80" -Dmatterbridge.integrations.codinglove.command="sample" -Dmatterbridge.integrations.codinglove.response_type="ephemeral"`
+
+## Alternative
+When you want to change the whole configuration file in _conf/application.conf_ then you can specify that configuration in the start up script:
+`matter-bridge -Dconfig.file="../conf/application.conf"`
