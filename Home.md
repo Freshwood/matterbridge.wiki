@@ -59,7 +59,7 @@ The response is a json response which look like this:
 The service is looking for the latest news about the given search command. When something was found the service response with message attachments on the incoming webhook address.
 #### Important
 You have to override the setting for the newsriver incoming webhook url:
-`/.matter-bridge -Dmatterbridge.integrations.newsriver.incoming_token="<your incoming webhook url>"
+`/.matter-bridge -Dmatterbridge.integrations.newsriver.incoming_token="<your incoming webhook url>"`
 
 ### Matterbridge
 The matterbridge integration give you the current caching status of the 9gag gifs.
