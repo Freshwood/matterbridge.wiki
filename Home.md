@@ -61,20 +61,51 @@ The service is looking for the latest news about the given search command. When 
 You have to override the setting for the newsriver incoming webhook url:
 `/.matter-bridge -Dmatterbridge.integrations.newsriver.incoming_token="<your incoming webhook url>"`
 
-### Matterbridge
-The matterbridge integration give you the current caching status of the 9gag gifs.
+### Newsriver
+The newsriver integration gives you the latest news around the world. At this time mattermost has no support for message attachments with slash commands. [Check this](https://docs.mattermost.com/developer/message-attachments.html)
+For this integration you have to setup a incoming webhook, too.
+
 On **/api/matterbridge** the service is waiting for a post request, which should at least look like this:
 `user_name=Steve`
-`command=/matterbridge`
-`text=some text -> will be ignored`
+`command=/news`
+`text=trump fool`
 
-The service is looking for the 9gag gif count and return when everything is OK with status code **200 OK**
+The service is looking for related news and return when everything is OK with status code **200 OK**
+At this time there is a limit of maximum 10 news per request to prevent spamming.
 
 The response is a json response which look like this:
 `{`
-`"response_type": "in_channel",`
-    `"text": "9gag gif count + last gif url"`
+`"response_type": "ephemeral",`
+    `"text": "user _username_ searched for + number of messages found"`
 `}`
+
+The service is looking for the latest news about the given search command. When something was found the service response with message attachments on the incoming webhook address.
+#### Important
+You have to override the setting for the newsriver incoming webhook url:
+`/.matter-bridge -Dmatterbridge.integrations.newsriver.incoming_token="<your incoming webhook url>"`
+
+
+### Rss/Atom Feed Integration
+The rss/atom integration allows you to crawl every 15 minutes rss content.
+For this feature there is a new configuration section:
+`    rss = [{`
+      `url = "http://www.fbrssfeed.com/feed/5L2C8G7eoF1ihHlKpwuzvWgXPI40VdtNAyqmkjan"`
+      `incoming_token = "https://hooks.slack.com/services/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"`
+      `name = "Cafe Tapas"`
+    `},{`
+      `url = "http://stackoverflow.com/feeds/tag?tagnames=scala&sort=newest"`
+      `incoming_token = "https://hooks.slack.com/services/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"`
+      `name = "Stackoverflow Atom Feed"`
+    `}]`
+
+rss => Only namespace holder
+rss.url = This is the url to retrieve the relevant informations
+rss.incoming_token = The incoming token from mattermost/slack to post the new content
+rss.name = Your custom name for the rss feed
+
+Behind the scenes:
+The service is looking every 15 minutes for new content. If something is new or updated then the service is posting it to mattermost/slack (Your incoming token configuration)
+
 
 ### Slack and Mattermost setup
 Go to the slash command integrations
@@ -90,7 +121,9 @@ Usage hint=Descripe here for what this integration stands for
 ## Integrations
 1. thecodinglove.com => With this integration you can get random gifs when you define a slash command. (See *Usage*)
 2. 9gag.com => 9gag gifs get cashed in the background. The user can retrieve a specific gif on the given search command.
-3. matterbridge => The matterbridge command gifs the user the actual cache count of 9gag gifs
+3. newsriver => Searches for news around the world
+4. rss/atom feed => configure your own rss atom feed reader
+5. matterbridge => The matterbridge command gives the user the actual cache count of 9gag gifs
 
 ## Requirements
 1. You need at least the Java JDK 8
@@ -103,7 +136,7 @@ The release is a universal release which are working on Windows and Linux system
 
 ### Linux
 1. Make sure you are in the matterbridge path
-`cd matter-bridge-1.0/bin`
+for example `cd matter-bridge-1.0/bin`
 2. Start matterbridge service
 `./matter-bridge`
 3. Now, the server should be online and listen on all **POST** actions at **PORT:9000** => for example yourdomain.com**/api/matterbridge**
